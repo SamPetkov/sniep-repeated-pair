@@ -1,0 +1,1232 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=35mm,vmargin=32mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\circprod}{\mathbin{\circ}}
+\title{The repeated-pair symmetric nonnegative inverse eigenvalue problem in dimension five}
+\author{Samuil Petkov\\[3pt]
+\small Department of Physics, \'Ecole normale sup\'erieure, Universit\'e PSL, Paris, France\\
+\small \href{mailto:samuil.petkov@phys.ens.psl.eu}{samuil.petkov@phys.ens.psl.eu}}
+\date{1 October 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a necessary condition for a real symmetric entrywise nonnegative
+matrix of order five to have spectrum $(1,a,a,b,b)$, where
+$1\ge a\ge b\ge-1$. Besides the trace condition $1+2a+2b\ge0$, such a
+realization requires $1+4ab\ge0$ or $1+a+2b\ge0$. Together with the known
+sufficiency of these conditions, this gives the repeated-pair
+characterization recorded as Conjecture~5.1.2 in Clark's dissertation.
+The proof treats arbitrary realizations. Perron-root minimization and a
+two-dimensional projector frame reduce a putative counterexample to a
+weighted five-cycle or an $H$ support. A cycle-cone inequality excludes
+the first case; an exact identity for the $H$ support excludes the second
+at every positive trace. No constant row sum, uniform Perron vector or
+restriction to irreducible matrices is imposed in the statement. On the
+open curved part of the boundary, where $1+4ab=0$, $1+2a+2b>0$ and
+$1+a+2b<0$, the
+same argument determines all realizations: up to permutation
+similarity they form an explicit one-parameter family of weighted
+five-cycles containing the Loewy--McDonald matrix.
+\end{abstract}
+
+\noindent\textbf{Mathematics Subject Classification (2020).} Primary 15A18; Secondary 15A29, 15B48.
+
+\noindent\textbf{Keywords.} symmetric nonnegative inverse eigenvalue problem, SNIEP, nonnegative matrices, Perron root, realizable spectra, weighted cycles.
+
+\medskip
+\section{Introduction}
+
+The symmetric nonnegative inverse eigenvalue problem asks which real
+lists are the spectra of real symmetric entrywise nonnegative matrices.
+The order-five problem remains difficult even after imposing a fixed
+multiplicity pattern. We consider the list
+\begin{equation}\label{eq:list}
+ \sigma(a,b)=(1,a,a,b,b),\qquad 1\ge a\ge b\ge-1,
+\end{equation}
+and write
+\begin{equation}\label{eq:trace-def}
+ S=1+2a+2b.
+\end{equation}
+The normalization fixes the Perron eigenvalue at one. It does not impose
+a common row sum on a realizing matrix.
+
+The repeated-pair plane has two established sufficient regions:
+\begin{equation}\label{eq:criterion}
+ S\ge0,\qquad
+ \bigl(1+4ab\ge0\ \text{or}\ 1+a+2b\ge0\bigr).
+\end{equation}
+The curved boundary is associated with the construction of
+Loewy--McDonald~\cite{LoewyMcDonald2004}; the linear region includes a
+four-dimensional realization together with a singleton eigenvalue.
+Clark states the complete criterion as Conjecture~5.1.2 and explicitly
+records that sufficiency is known~\cite[Chapter~5, pp.~78--79]{Clark2026}.
+The question addressed here is necessity.
+
+Earlier necessary conditions exclude substantial parts of the
+unrealizable region. Johnson--Mariju\'an--Pisonero give an exclusion on
+the repeated-pair plane~\cite{JMP2017}, and subsequently treat spectra
+with one repeated eigenvalue~\cite{JMP2021}. The latter paper also
+corrects a strictness issue in the earlier exclusion. The general
+high-trace theorem of Loewy--Spector~\cite{LS2017} does not cover all the
+low-trace spectra considered here. Their later
+notes~\cite{LSNotes2021}, Loewy's moment inequality and repeated-pair
+comparison~\cite{Loewy2021}, and the comparison of exclusions in
+Mariju\'an--Pisonero~\cite{MarijuanPisonero2023} further delimit the
+remaining region. The trace-zero endpoint was characterized by
+Spector~\cite{Spector2011}.
+
+The recent impossibility theorem of Jin--Ke--Sui~\cite{JinKeSui2026}
+uses the condition $4\lambda_1\le9\lambda_3-S$ in its residual region.
+Within its residual region, this condition becomes $5+2b-7a\le0$
+on~\eqref{eq:list}, so that work covers only the part of the
+simultaneous failures of the two alternatives
+in~\eqref{eq:criterion} where $5+2b-7a\le0$. The complementary-matrix and cycle methods in
+that work, and the historical $H$ and cycle support reductions, are
+important antecedents of the argument below. We give the support
+reduction explicitly rather than importing a theorem with a trace
+restriction.
+
+Our main result is the following necessity theorem. Nonnegativity
+always means entrywise nonnegativity, and spectra are counted with
+algebraic multiplicity.
+
+\begin{theorem}\label{thm:necessity}
+Let $1\ge a\ge b\ge-1$. If a real symmetric nonnegative matrix of order
+five has spectrum $(1,a,a,b,b)$, then~\eqref{eq:criterion} holds.
+\end{theorem}
+
+\begin{corollary}[Characterization using known sufficiency]\label{cor:classification}
+For $1\ge a\ge b\ge-1$, the list $(1,a,a,b,b)$ is the spectrum of a
+real symmetric nonnegative matrix if and only if~\eqref{eq:criterion}
+holds.
+\end{corollary}
+
+The converse in Corollary~\ref{cor:classification} is the established
+sufficiency reconstructed in Section~\ref{sec:sufficiency}; it is not a
+new contribution of this manuscript. Theorem~\ref{thm:necessity} concerns all
+supports and all eigenspaces of a realizing matrix. Its proof has three
+parts. We first minimize the Perron root while keeping the repeated
+eigenvalues fixed. A projector frame and a complementary commuting
+matrix then leave only two supports. Finally, direct inequalities rule
+out both supports. The essential derivations are in the main text;
+Appendix~\ref{app:entry-map} records the entry map for the $H$ identity.
+Section~\ref{sec:boundary} describes the excluded region explicitly and,
+using the equality cases of the two support inequalities, classifies the
+realizations on the open curved boundary arc (Theorem~\ref{thm:arc}).
+
+\section{A boundary realization with a minimal Perron root}
+\label{sec:minimization}
+
+Suppose Theorem~\ref{thm:necessity} fails. The trace of a nonnegative
+matrix is nonnegative, so only the two strict inequalities
+\begin{equation}\label{eq:strict-original}
+ 1+4ab<0,\qquad 1+a+2b<0
+\end{equation}
+need to be excluded. The first forces $a>0>b$. Set $t=-b$. The second
+gives $t>(1+a)/2>a$, and hence
+\begin{equation}\label{eq:strict-domain}
+ 0<a<t\le1,\qquad 4at>1,\qquad 1+a-2t<0.
+\end{equation}
+In particular, $a<1$.
+
+\begin{lemma}\label{lem:boundary}
+If a realization in~\eqref{eq:strict-domain} exists, then there is a
+symmetric nonnegative matrix $A$ with spectrum
+$(\lambda,a,a,-t,-t)$ such that
+\begin{equation}\label{eq:boundary-domain}
+ \lambda>t>a>0,\quad \lambda\le1,\quad
+ 0<T:=\tr A=\lambda+2a-2t<a,
+\end{equation}
+$A$ is irreducible, and no orthogonal conjugate of $A$ is entrywise
+strictly positive. Moreover, $\lambda^2<4at$.
+\end{lemma}
+
+\begin{proof}
+Minimize $\lambda$ over the nonempty feasible set
+\[
+ \{(\lambda,O)\in[t,1]\times O(5):
+ O\diag(\lambda,a,a,-t,-t)O\T\ge0\}.
+\]
+It is closed in a compact set, so a minimum is attained.
+
+Every feasible realization is irreducible. Indeed, a symmetric
+nonnegative reducible matrix is a direct sum of irreducible blocks.
+A block containing $-t$ must have a nonnegative Perron root at least
+$t$. Since $t>a$, the only available such root is $\lambda$. Both copies
+of $-t$ must therefore belong to its unique block. If that block were
+proper, it would contain at most one copy of $a$ and have trace at most
+$\lambda+a-2t<0$, a contradiction. This argument uses no restriction
+on the sizes of the other blocks.
+
+The endpoint $\lambda=t$ is also impossible. An irreducible nonnegative
+matrix has simple peripheral eigenvalues; here $-\lambda$ would occur
+twice. Thus $\lambda>t>a$. Put $s=t-a>0$. The trace of a minimizing
+matrix $A$ is $T=\lambda-2s\ge0$. If $T=0$, then $\lambda=2s$ and
+\[
+ \tr(A^3)=\lambda^3+2a^3-2t^3
+ =6s(s^2-at)<0,
+\]
+because $s^2=\lambda^2/4\le1/4<at$. This contradicts $A^3\ge0$.
+Also $T<a$ follows from $\lambda+a-2t<0$.
+
+If an orthogonal conjugate $B$ of the minimizer were strictly positive,
+then $B-\varepsilon ww\T$ would remain strictly positive for sufficiently
+small $\varepsilon>0$, where $w>0$ is its unit Perron vector. This
+subtracts $\varepsilon$ from its simple Perron eigenvalue and leaves all
+other eigenvalues unchanged. Choosing also $\lambda-\varepsilon>t$
+contradicts minimality. Finally $\lambda^2\le1<4at$.
+\end{proof}
+
+\section{The projector frame and complementary support}
+\label{sec:support}
+
+Throughout this section, $A$ satisfies Lemma~\ref{lem:boundary}.
+Since $A$ is irreducible, its unit Perron vector $v$ is strictly
+positive. Let $P$ and $Q$ be its rank-two orthogonal spectral
+projectors at $a$ and $-t$, respectively. Thus
+\begin{equation}\label{eq:spectral-decomposition}
+ A=aI+(\lambda-a)vv\T-(a+t)Q.
+\end{equation}
+
+\begin{lemma}\label{lem:pentagon}
+Both $P_{ii}$ and $Q_{ii}$ are positive for every $i$. After an ordering
+of the five coordinates on a pentagon, every zero off-diagonal entry
+of $A$ joins neighboring vertices. All nonneighbor entries of $A$ are
+strictly positive.
+\end{lemma}
+
+\begin{proof}
+Since each $A_{ii}\le T<a$, equation~\eqref{eq:spectral-decomposition}
+gives $Q_{ii}>0$. If $P_{ii}=0$, both $a$-eigenvectors vanish at
+coordinate $i$. The four-dimensional principal matrix obtained by
+deleting $i$ then has eigenvalues $(p,a,a,-t)$: the two copies of $a$
+remain, and interlacing retains one copy of $-t$. Its Perron root is at
+least $t$, so its trace is at least $2a>T$. But its trace is
+$T-A_{ii}\le T$. This is impossible.
+
+Choose a $5\times2$ orthonormal eigenvector matrix $U$ for $Q$ and set
+\[
+ g_i=\frac{U_{i,*}}{v_i}\in\R^2,\qquad w_i=v_i^2>0,
+ \qquad c_0=\frac{\lambda-a}{a+t}>0.
+\]
+Then
+\begin{equation}\label{eq:frame}
+ \sum_i w_i=1,\qquad \sum_iw_i g_i=0,
+ \qquad \sum_i w_i g_i g_i\T=I_2.
+\end{equation}
+For distinct $i,j$, nonnegativity of $A_{ij}$ gives
+$g_i\cdot g_j\le c_0$, whereas $A_{ii}<a$ gives
+$\lVert g_i\rVert^2>c_0$.
+
+No $g_i$ is a convex combination of the other points. Otherwise write
+$g_i=\sum_{j\ne i}\theta_j g_j$, with $\theta_j\ge0$ and
+$\sum_{j\ne i}\theta_j=1$. Define $y_i=1/v_i$ and
+$y_j=-\theta_j/v_j$ for $j\ne i$. Then $v\T y=U\T y=0$, so $y$ belongs
+to the $a$-eigenspace. Its positive coordinate satisfies
+\[
+ ay_i=(Ay)_i=A_{ii}y_i+\sum_{j\ne i}A_{ij}y_j\le A_{ii}y_i,
+\]
+contradicting $A_{ii}<a$. This also excludes coincident points.
+The covariance in~\eqref{eq:frame} has rank two; the five points are
+therefore the vertices of a strictly convex pentagon.
+
+Now let $A_{ij}=0$ with $i\ne j$; we show that $g_i$ and $g_j$ are
+adjacent vertices of the pentagon $C=\operatorname{conv}\{g_1,\dots,g_5\}$.
+Put $\ell(x)=g_i\cdot x$ and $N=\{x\in\R^2:\ell(x)=c_0\}$; this is a
+line because $g_i\ne0$. We have $\ell(g_i)>c_0$, $\ell(g_j)=c_0$ and
+$\ell(g_k)\le c_0$ for every $k\ne i$. Moreover
+$\sum_kw_k\ell(g_k)=0$ by~\eqref{eq:frame}, so some vertex satisfies
+$\ell(g_k)\le0<c_0$. Thus $C$ has points strictly on both sides of $N$.
+Consequently $N$ is not a supporting line of $C$, it meets the interior
+of $C$, and $N\cap\partial C$ consists of exactly two points $x_1,x_2$.
+These points split $\partial C$ into two arcs; the open arc lying in
+$\{\ell>c_0\}$ contains the vertex $g_i$ and no other vertex. It is
+therefore contained in the union of the two edges of $C$ at $g_i$,
+and $x_1,x_2$ lie on these two edges, one on each. Since
+$g_j\in N\cap\partial C=\{x_1,x_2\}$, the vertex $g_j\ne g_i$ lies on an
+edge at $g_i$. A vertex lying on an edge and distinct from one endpoint
+is the other endpoint. Hence $g_j$ is a neighbor of $g_i$. In
+particular, ties $\ell(g_k)=c_0$ at several vertices cannot place a
+non-neighbor of $g_i$ on $N$.
+\end{proof}
+
+The complementary commuting matrix in the next lemma is a classical
+tool originating in Laffey's work on extreme nonnegative
+matrices~\cite{Laffey1998}. Loewy--Spector state its existence under
+the orthogonal-orbit hypothesis used here~\cite[Theorem~1 and
+Section~3]{LS2017}. We include the short
+separation argument to specify the diagonal and support conventions.
+
+\begin{lemma}\label{lem:multiplier}
+There is a nonzero symmetric matrix $X\ge0$ such that
+\begin{equation}\label{eq:complementarity}
+ AX=XA,\qquad A\circprod X=0,\qquad Xv=v.
+\end{equation}
+Its off-diagonal support graph is a subgraph of the pentagon in
+Lemma~\ref{lem:pentagon}. If that graph has $k$ components, then the
+eigenspace $V_+=\ker(X-I)$ has dimension $k$ and is invariant under $A$.
+\end{lemma}
+
+\begin{proof}
+Let $Z$ be the nonempty set of zero entries of $A$ on and above its
+diagonal. Consider the linear subspace
+\[
+ \mathcal L=\{(KA-AK)|_Z:K\T=-K\}.
+\]
+It does not meet the strictly positive orthant. Indeed, a tangent
+vector positive at every zero position would make
+$e^{\varepsilon K}Ae^{-\varepsilon K}$ strictly positive for small
+$\varepsilon>0$, contrary to Lemma~\ref{lem:boundary}.
+The finite-dimensional theorem of alternatives (Gordan's theorem: a
+linear subspace misses the open positive orthant if and only if its
+orthogonal complement contains a nonzero nonnegative vector) therefore
+supplies a nonzero nonnegative vector $q$ annihilating $\mathcal L$.
+Define $X_{ii}=q_{ii}$ and $X_{ij}=X_{ji}=q_{ij}/2$ for $i<j$ in $Z$;
+put its remaining entries equal to zero. The factor $1/2$ accounts for
+the two off-diagonal terms in the trace, and $KA-AK$ is symmetric.
+Thus
+\[
+ 0=\tr\bigl(X(KA-AK)\bigr)
+  =\tr\bigl((AX-XA)K\bigr)
+ \qquad(K\T=-K).
+\]
+Since $AX-XA$ is skew-symmetric, the choice $K=AX-XA$ gives
+$\lVert AX-XA\rVert_F^2=0$, so $AX=XA$.
+
+The simple Perron eigenspace of $A$ is invariant under $X$, so
+$Xv=\rho v$. Nonnegativity, $X\ne0$ and $v>0$ give
+$\rho=v\T Xv>0$. Divide $X$ by $\rho$. Each off-diagonal connected
+component of $X$ then has a positive eigenvector at one. Its Perron
+root is one, and that root is simple on each component. A singleton
+component has diagonal entry one. Hence $\dim V_+=k$. Commutation
+makes $V_+$ and $V_+^\perp$ invariant under $A$.
+\end{proof}
+
+\begin{lemma}\label{lem:connected}
+The off-diagonal support graph of $X$ is connected.
+\end{lemma}
+
+\begin{proof}
+A singleton vertex $i$ has $e_i\in V_+$. Its projections onto the
+$\lambda$, $a$ and $-t$ eigenspaces are nonzero, by $v_i>0$ and
+Lemma~\ref{lem:pentagon}. Since $V_+$ is $A$-invariant, all three
+projections belong to $V_+$. A singleton therefore forces $k\ge3$.
+
+For a component $C$ (a vertex set), write $A_{CC},X_{CC}$ for the
+principal blocks and $v_C$ for the restriction of $v$. Since $X$ is
+block diagonal with respect to the components, $A_{CC}X_{CC}=X_{CC}A_{CC}$
+and $X_{CC}v_C=v_C$. Moreover $V_+$ is spanned by the vectors $v_C$
+(extended by zero), and
+$V_+^\perp=\bigoplus_C\bigl(\R^C\cap v_C^\perp\bigr)$. When $A_{CC}v_C$
+is a multiple of $v_C$, the principal compression of $A$ to
+$\R^C\cap v_C^\perp$ is the restriction of $A_{CC}$ to that space.
+
+We also need the following two component facts. On a two-vertex
+component, its positive $X$ edge forces the corresponding $A$ edge
+to vanish. Commutation makes both $A$ diagonals equal, so its principal
+block is $dI_2$, with $d\ge0$. On a three-vertex component, the $X$
+graph is a path. The $A$ principal block has an isolated middle vertex
+and a possibly nonzero endpoint edge. Commutation makes the positive
+component Perron vector an eigenvector of that block, with eigenvalue
+$h_0\ge0$. Thus the middle diagonal is $h_0$, and the endpoint block
+has eigenvalues $h_0,k_0$, where $|k_0|\le h_0$. On the two-dimensional
+space perpendicular to the component Perron vector, its compression
+has eigenvalues $h_0,k_0$.
+
+Every disconnected pentagon subgraph has one of the following six
+component partitions. The component non-Perron spaces below need
+not be individually invariant under $A$; the arguments use their
+principal compressions inside the invariant space $V_+^\perp$.
+\begin{enumerate}
+\item For $4+1$, the singleton forces $k\ge3$, whereas $k=2$.
+\item For $3+1+1$, the singleton and $\dim V_+=3$ force
+ $\spec(A|_{V_+})=(\lambda,a,-t)$. The outside spectrum is
+ $(a,-t)$, and its compression is the three-vertex component's non-Perron
+ block with eigenvalues $(h_0,k_0)$. Thus $h_0=a$, contrary to
+ $h_0=A_{\mathrm{middle},\mathrm{middle}}\le T<a$.
+\item For $2+2+1$, the same argument gives outside spectrum
+ $(a,-t)$ and negative outside trace $a-t$. The trace of that
+ compression is instead $d_1+d_2\ge0$. Couplings between its two
+ modes do not change the trace.
+\item For $2+1+1+1$, the outside space is the single pair
+ non-Perron mode. Its eigenvalue is $d\ge0$, hence $d=a$.
+ Either pair diagonal then equals $a>T$, a contradiction.
+\item For $1+1+1+1+1$, normalization gives $X=I$. Complementarity
+ makes all $A$ diagonals zero, contradicting $T>0$.
+\item For $3+2$, the two-dimensional restriction on $V_+$ has
+ nonnegative diagonals $(h_0,d)$ and contains $\lambda$. If its
+ other eigenvalue is $a$, the outside spectrum is $(a,-t,-t)$
+ with negative trace $a-2t$. Its trace is also
+ $h_0+k_0+d\ge d\ge0$. If the other eigenvalue is $-t$, the
+ outside spectrum is $(a,a,-t)$, so $A|_{V_+^\perp}-aI$ has rank
+ one. Its principal compression on the three-vertex component's
+ non-Perron modes has eigenvalues $h_0-a,k_0-a$, both strictly
+ negative since $k_0\le h_0\le T<a$. This compression has rank
+ two, a contradiction.
+\end{enumerate}
+All disconnected possibilities are excluded.
+\end{proof}
+
+\begin{proposition}\label{prop:support}
+After a permutation, $A$ has either a weighted five-cycle as its
+positive off-diagonal support, or the form
+\begin{equation}\label{eq:H-pattern}
+ \begin{pmatrix}
+ d&x_0&0&0&x_4\\
+ x_0&0&x_1&z&0\\
+ 0&x_1&f&x_2&0\\
+ 0&z&x_2&0&x_3\\
+ x_4&0&0&x_3&e
+ \end{pmatrix},\qquad d,e,f,z\ge0,\quad x_i>0.
+\end{equation}
+In the cycle case all five diagonal entries may be nonzero.
+\end{proposition}
+
+\begin{proof}
+A connected spanning subgraph of a pentagon is the full cycle or a
+five-vertex path. In the full-cycle case, complementarity makes its
+five $A$ positions zero; all nonneighbor positions are positive by
+Lemma~\ref{lem:pentagon}. The complementary graph is again a
+five-cycle.
+
+In the path case, label its edges $12,23,34,45$ and their positive
+$X$ weights $q_1,\ldots,q_4$. Write its diagonals as $\ell_i\ge0$.
+The $A$ entries $13,14,24,25,35$ are positive, and the four path
+entries vanish. Commutation at $(1,2)$ gives
+\[
+ q_1(A_{11}-A_{22})+q_2A_{13}=0,
+\]
+so $A_{22}>A_{11}\ge0$ and $\ell_2=0$. Similarly $\ell_4=0$.
+At $(1,3)$ and $(3,5)$, commutation gives
+\[
+ (\ell_1-\ell_3)A_{13}=q_3A_{14}>0,
+ \qquad
+ (\ell_5-\ell_3)A_{35}=q_2A_{25}>0.
+\]
+Hence $\ell_1,\ell_5>0$, forcing $A_{11}=A_{55}=0$.
+The entry $A_{15}$ is nonnegative and may vanish. The coordinate
+order $(4,1,3,5,2)$ now gives~\eqref{eq:H-pattern}.
+\end{proof}
+
+\section{The weighted-cycle obstruction}\label{sec:cycle}
+
+\begin{lemma}\label{lem:cycle-cone}
+For real $y_0,\ldots,y_4$, with indices taken modulo five,
+\[
+ y_i+y_{i+2}\ge0\quad\text{for all }i
+ \quad\Longrightarrow\quad
+ \sum_{i=0}^4 y_i y_{i+1}\ge0.
+\]
+If, in addition, some $y_i$ is negative, the inequality is strict.
+\end{lemma}
+
+\begin{proof}
+Two distinct indices of the five-cycle are either adjacent or at
+distance two, and two coordinates at distance two cannot both be
+negative. Hence any two negative coordinates are adjacent, and there
+are at most two of them (the five-cycle has no triangle). If all
+coordinates are nonnegative, the conclusion is immediate. Otherwise,
+after a cyclic shift we are in one of the following two cases.
+If only $y_0=-r<0$, then $y_2,y_3\ge r$ and $y_1,y_4\ge0$, so
+\[
+ \sum_i y_i y_{i+1}
+ =y_1(y_2-r)+y_4(y_3-r)+y_2y_3\ge r^2>0.
+\]
+If $y_0=-r$ and $y_1=-q$ are negative, then
+$y_2\ge r$, $y_3\ge\max(r,q)$ and $y_4\ge q$. Consequently
+\[
+ \sum_i y_i y_{i+1}
+ =rq+y_2(y_3-q)+y_4(y_3-r)\ge rq>0.
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:weighted-cycle}
+Suppose a symmetric nonnegative matrix has a weighted five-cycle
+as its positive off-diagonal support and spectrum
+$(\lambda,a,a,-t,-t)$, with $\lambda>t>a>0$. Then
+$\lambda^2\ge4at$.
+\end{lemma}
+
+\begin{proof}
+Write its cycle edges as $w_i>0$ and its diagonals as $d_i\ge0$,
+using cyclic indices modulo five. Let $v>0$ be its unit Perron
+vector and put $s=t-a$ and $c=(\lambda-a)(\lambda+t)>0$.
+Spectral calculus gives
+\begin{equation}\label{eq:quadratic-cycle}
+ A^2+sA-atI=cvv\T.
+\end{equation}
+Set $\pi_i=v_i^2$, $r_i=w_i/(v_iv_{i+1})$ and $x_i=c/r_i>0$.
+At the distance-two positions, equation~\eqref{eq:quadratic-cycle}
+reads $w_iw_{i+1}=cv_iv_{i+2}$. Thus
+\begin{equation}\label{eq:cycle-distance-two}
+ \pi_{i+1}=\frac{x_ix_{i+1}}{c},
+ \qquad \sum_i x_ix_{i+1}=c.
+\end{equation}
+At each edge, the two vertices have no common off-diagonal neighbor.
+The same equation therefore gives $x_i=d_i+d_{i+1}+s$.
+The Perron equation at vertex $i$, divided by $v_i$, gives
+\begin{equation}\label{eq:cycle-perron}
+ d_i+r_i\pi_{i+1}+r_{i-1}\pi_{i-1}=\lambda,
+ \qquad\text{hence}\qquad d_i=\lambda-x_{i+1}-x_{i-2},
+\end{equation}
+because $r_i\pi_{i+1}=x_{i+1}$ and $r_{i-1}\pi_{i-1}=x_{i-2}$
+by~\eqref{eq:cycle-distance-two}.
+Summing and using $\sum_i d_i=\tr A=\lambda-2s$ yields
+\begin{equation}\label{eq:cycle-sum}
+ \sum_i x_i=2\lambda+s.
+\end{equation}
+Now set $y_i=\lambda/2-x_i$. Then $d_i=y_{i+1}+y_{i+3}$, so diagonal
+nonnegativity gives $y_j+y_{j+2}\ge0$ for all $j$.
+By~\eqref{eq:cycle-distance-two} and~\eqref{eq:cycle-sum},
+\[
+ \sum_i y_i y_{i+1}
+ =\frac{5\lambda^2}{4}-\lambda(2\lambda+s)
+   +(\lambda-a)(\lambda+t)
+ =\frac{\lambda^2}{4}-at.
+\]
+Lemma~\ref{lem:cycle-cone} proves the result.
+\end{proof}
+
+Lemma~\ref{lem:weighted-cycle} contradicts
+$\lambda^2<4at$ from Lemma~\ref{lem:boundary}. It covers nonconstant
+edge weights, nonconstant diagonals and a nonuniform Perron vector.
+
+\section{An exact certificate for the \texorpdfstring{$H$}{H} support}
+\label{sec:H}
+
+We divide the remaining matrix by its Perron root. To keep this
+normalization explicit, write
+\[
+ \mu=\frac a\lambda,\qquad \nu=-\frac t\lambda,
+ \qquad M=\frac A\lambda.
+\]
+Then $0<\mu<-\nu<1$, and $M$ has spectrum
+$(1,\mu,\mu,\nu,\nu)$. Its trace is
+$\tau=T/\lambda\in(0,\mu)$. Both strict failures persist:
+\begin{equation}\label{eq:H-strict}
+ 1+4\mu\nu<0,\qquad 1+\mu+2\nu<0.
+\end{equation}
+
+The following estimate is the second support obstruction. It does not
+require the extra hypothesis $\tau<\mu$ used to reach this support.
+
+\begin{lemma}\label{lem:H-bound}
+Let $M$ have the support~\eqref{eq:H-pattern} and spectrum
+$(1,\mu,\mu,\nu,\nu)$, where $0<\mu<-\nu<1$. Put
+\begin{equation}\label{eq:H-parameters}
+ h=-(\mu+\nu)>0,\quad p=-\mu\nu=\mu(\mu+h)>0,
+ \quad \tau=\tr M=1-2h.
+\end{equation}
+Then
+\begin{equation}\label{eq:H-bound}
+ p\le\max\left\{\frac14,\ \tau(\tau+h)\right\}.
+\end{equation}
+The chord $z$ and each of $d,e,f$ are permitted to vanish.
+\end{lemma}
+
+\begin{proof}
+Let $u>0$ be a unit Perron vector and put
+$\kappa=(1-\mu)(1-\nu)=1+h-p>0$. The spectral theorem yields
+\begin{equation}\label{eq:H-quadratic}
+ M^2+hM=pI+\kappa uu\T.
+\end{equation}
+Indeed, $x^2+hx-p=(x-\mu)(x-\nu)$ vanishes on both repeated
+eigenspaces and has value $\kappa$ on the Perron eigenspace.
+
+Reflect the cycle in~\eqref{eq:H-pattern}, if necessary, so that
+$d\ge e$. Define
+\begin{equation}\label{eq:H-diagonal-parameters}
+ \alpha=d+h,\quad \beta=e+h,\quad \gamma=f+h,
+ \quad \delta=d+e+h.
+\end{equation}
+All four quantities are positive. Moreover,
+\begin{equation}\label{eq:gamma-delta}
+ \tau=d+e+f,
+ \qquad \gamma+\delta=\tau+2h=1.
+\end{equation}
+The $(0,1),(3,4),(0,4)$ entries of~\eqref{eq:H-quadratic}
+give
+\begin{equation}\label{eq:H-edge-entries}
+ x_0\alpha=\kappa u_0u_1,\qquad
+ x_3\beta=\kappa u_3u_4,\qquad
+ x_4\delta=\kappa u_0u_4.
+\end{equation}
+The $(0,2),(2,4)$ entries give
+\begin{equation}\label{eq:H-two-step}
+ x_0x_1=\kappa u_0u_2,\qquad
+ x_2x_3=\kappa u_2u_4.
+\end{equation}
+All denominators are positive, so
+\begin{equation}\label{eq:H-inner-edges}
+ x_1=\alpha\frac{u_2}{u_1},\qquad
+ x_2=\beta\frac{u_2}{u_3}.
+\end{equation}
+Set
+\begin{equation}\label{eq:H-R-theta}
+ R_i=\kappa u_i^2,
+ \qquad \theta=\frac{zu_3}{\beta u_1},
+ \qquad \eta=\frac{zu_1}{\alpha u_3}.
+\end{equation}
+The $(1,2),(2,3),(1,4),(0,3)$ entries yield
+\begin{equation}\label{eq:H-R-values}
+ \begin{aligned}
+ R_1&=\alpha(\gamma+\beta\eta),&
+ R_3&=\beta(\gamma+\alpha\theta),\\
+ R_0&=\alpha\delta(1-\theta),&
+ R_4&=\beta\delta(1-\eta).
+ \end{aligned}
+\end{equation}
+Since $R_0,R_4>0$, one has $0\le\theta,\eta<1$.
+The definitions also give $\theta R_1/\alpha=\eta R_3/\beta$.
+Substituting~\eqref{eq:H-R-values} therefore gives
+\begin{equation}\label{eq:H-theta-eta}
+ \gamma(\theta-\eta)=(d-e)\theta\eta,
+ \qquad
+ \eta=\frac{\gamma\theta}{\gamma+(d-e)\theta}.
+\end{equation}
+This includes $z=0$, when both parameters vanish.
+
+The chord entry of~\eqref{eq:H-quadratic} is
+$hz+x_1x_2=\kappa u_1u_3$. Together
+with~\eqref{eq:H-inner-edges}--\eqref{eq:H-R-values}, it gives
+\begin{equation}\label{eq:H-R2}
+ R_2=(\gamma+\beta\eta)(\gamma+d\theta)
+    =(\gamma+\alpha\theta)(\gamma+e\eta),
+\end{equation}
+and hence
+\begin{equation}\label{eq:H-squared-edges}
+ x_1^2=\alpha(\gamma+d\theta),\qquad
+ x_2^2=\beta(\gamma+e\eta).
+\end{equation}
+Now take the diagonal entry at vertex $2$ and use the first relation
+in~\eqref{eq:H-theta-eta} in both rearrangements:
+\begin{align}
+ p&=x_1^2+x_2^2+f^2+hf-R_2\notag\\
+  &=\gamma\delta+\alpha(d-\gamma)\theta
+     +e(e-f)\eta-\alpha e\theta\eta\notag\\
+  &=\gamma\delta(1-\theta)+d\alpha\theta
+     +e\beta\eta(1-\theta).\label{eq:H-convex-pre}
+\end{align}
+The second identity in~\eqref{eq:H-theta-eta} gives the useful form
+\begin{equation}\label{eq:H-convex-identity}
+ p=\gamma\delta(1-\theta)+d(d+h)\theta
+    +\frac{\gamma e(e+h)}{\gamma+(d-e)\theta}
+      \theta(1-\theta).
+\end{equation}
+Because $d\ge e$ and $\gamma>0$, the ratio
+$\gamma/(\gamma+(d-e)\theta)$ belongs to $(0,1]$. Using also
+$1-\theta\le1$ in the last term of~\eqref{eq:H-convex-identity},
+\begin{equation}\label{eq:H-chain}
+\begin{aligned}
+ p&\le(1-\theta)\gamma\delta
+      +\theta\bigl[d(d+h)+e(e+h)\bigr]\\
+  &\le(1-\theta)\gamma\delta
+      +\theta(d+e)(d+e+h)\\
+  &\le(1-\theta)\frac14+\theta\tau(\tau+h).
+\end{aligned}
+\end{equation}
+The second step uses $(d+e)(d+e+h)-d(d+h)-e(e+h)=2de\ge0$. In the
+third, $\gamma\delta\le1/4$ follows from~\eqref{eq:gamma-delta} and
+$\gamma,\delta>0$, and $d+e\le\tau$ with $h>0$ gives the other bound.
+Since $0\le\theta<1$, this proves~\eqref{eq:H-bound}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:necessity}]
+Proposition~\ref{prop:support} gives two possible supports. The cycle
+case contradicts Lemma~\ref{lem:weighted-cycle}. In the $H$ case,
+the first inequality in~\eqref{eq:H-strict} gives $p>1/4$.
+The second gives $\tau<\mu$, so
+\[
+ p=\mu(\mu+h)>\tau(\tau+h),
+\]
+because $\mu>\tau\ge0$ and $h>0$. Both alternatives contradict
+Lemma~\ref{lem:H-bound}. A counterexample therefore cannot exist.
+The trace condition and both equality boundaries are included, since
+we have excluded only simultaneous strict failures.
+\end{proof}
+
+\section{Explicit reconstruction of the known sufficiency}
+\label{sec:sufficiency}
+
+The converse in Corollary~\ref{cor:classification} predates the
+necessity argument. Clark~\cite[pp.~78--79]{Clark2026} states known
+sufficiency of~\eqref{eq:criterion} and gives the boundary
+construction attributed to Loewy--McDonald~\cite{LoewyMcDonald2004}.
+Johnson--Mariju\'an--Pisonero~\cite[p.~77]{JMP2021} describe the
+extension from the curved boundary by raising the Perron eigenvalue
+and rescaling. Loewy's Example~3.2~\cite{Loewy2021} supplies a further
+primary comparison of the realizable and excluded regions.
+
+We give formulas covering every branch, including the endpoints.
+The parameter domain used for the displayed Loewy--McDonald family
+is checked directly below; the constructions are verified directly
+and do not depend on the original source.
+
+\begin{proposition}[Known sufficiency in explicit form]\label{prop:sufficiency}
+If $1\ge a\ge b\ge-1$ and~\eqref{eq:criterion} holds, then
+$(1,a,a,b,b)$ has a symmetric nonnegative realization of order five.
+\end{proposition}
+
+\begin{proof}
+If $b\ge0$, use the diagonal matrix. We next give the remaining
+three constructions.
+
+\paragraph{The one-positive-eigenvalue case.}
+Suppose $a\le0$, so $b\le0$. Since $S\ge0$ and $b\le a$, one has
+$0\le S\le1+4a$ and hence $a\ge-1/4$. Put
+\[
+ c=\sqrt{\frac{(1+2a)(-2a-b)}6},
+ \qquad
+ C=\begin{pmatrix}
+ 0&-a&-a&c&c\\
+ -a&0&-a&c&c\\
+ -a&-a&0&c&c\\
+ c&c&c&S/2&(1+2a)/2\\
+ c&c&c&(1+2a)/2&S/2
+ \end{pmatrix}.
+\]
+All entries are nonnegative. The subspace supported on the first
+three coordinates and summing to zero has eigenvalue $a$ and
+dimension two. The vector $(0,0,0,1,-1)$ has eigenvalue $b$.
+On their orthogonal complement, the matrix in the orthonormal basis
+$(1,1,1,0,0)/\sqrt3$, $(0,0,0,1,1)/\sqrt2$ is
+\[
+ \begin{pmatrix}-2a&\sqrt6\,c\\
+ \sqrt6\,c&1+2a+b\end{pmatrix}.
+\]
+Its trace is $1+b$ and its determinant is
+$(-2a)(1+2a+b)-(1+2a)(-2a-b)=b$. Its roots are therefore $1,b$.
+This is an elementary realization of the one-positive branch of
+the classical symmetric sufficiency theorem; see
+\cite[Theorem~4]{Spector2011}.
+
+\paragraph{The linear branch.}
+Suppose $a>0>b$ and $G:=1+a+2b\ge0$. Define
+\[
+ d=\frac G4,\qquad r=\frac{1+a-2b}4,
+ \qquad q=\frac{1-a}4,
+ \qquad
+ B=\begin{pmatrix}
+ d&r&q&q\\r&d&q&q\\q&q&d&r\\q&q&r&d
+ \end{pmatrix}.
+\]
+The matrix $B\oplus[a]$ is nonnegative: $d\ge0$,
+$4r=(1-b)+(a-b)\ge0$, and $4q=1-a\ge0$.
+The vectors $(1,1,1,1)$, $(1,1,-1,-1)$,
+$(1,-1,0,0)$ and $(0,0,1,-1)$ have respective $B$ eigenvalues
+$1,a,b,b$. This explicitly gives the old direct-sum branch
+\cite[proof of Theorem~4]{LS2017}.
+
+\paragraph{The remaining curved branch.}
+Suppose $a>0>b$ and $G<0$. Set $t=-b$ and $s=t-a>0$.
+Then $t>a$, and the allowed alternative in~\eqref{eq:criterion}
+must be $1-4at\ge0$. Put
+\begin{equation}\label{eq:suff-perron}
+ \rho=\max\{2s,2\sqrt{at}\}.
+\end{equation}
+The trace and curved conditions imply $0<\rho\le1$.
+We first realize $(\rho,a,a,-t,-t)$ and then raise its Perron
+root to one by a nonnegative rank-one update, as described in
+\cite[p.~77]{JMP2021}.
+
+If $s\ge\sqrt{at}$, define
+\[
+ c=\frac{s+(a+t)/\sqrt5}{2},\qquad
+ d=\frac{s-(a+t)/\sqrt5}{2}.
+\]
+Here $d\ge0$ because
+$5s^2-(a+t)^2=4(s^2-at)\ge0$. The symmetric circulant with
+first row $(0,c,d,d,c)$ has row sum $2(c+d)=2s=\rho$.
+Its other eigenvalues, each repeated twice, are
+\[
+ \frac{(\sqrt5-1)c-(\sqrt5+1)d}{2}=a,
+ \qquad
+ \frac{-(\sqrt5+1)c+(\sqrt5-1)d}{2}=-t.
+\]
+These follow by the five Fourier modes. If $J_5$ is the all-ones
+matrix, adding $(1-\rho)J_5/5$ raises only the eigenvalue on the
+constant vector and gives the required realization. This includes
+the trace-zero case $\rho=1$.
+
+If $s\le\sqrt{at}$, set $\rho=2\sqrt{at}$ and
+\[
+ x^2=\frac18+\frac{s}{4\rho}.
+\]
+Then $1/8<x^2\le1/4$. The Loewy--McDonald family displayed by
+Clark~\cite[p.~79]{Clark2026}, with equal parameters, is
+\begin{equation}\label{eq:LM-family}
+ L(x)=\begin{pmatrix}
+ 1/2-2x^2&2x^2&1/2&0&0\\
+ 2x^2&1/2-2x^2&0&0&1/2\\
+ 1/2&0&0&x&0\\
+ 0&0&x&1-4x^2&x\\
+ 0&1/2&0&x&0
+ \end{pmatrix}.
+\end{equation}
+Every entry is nonnegative on this domain. Direct multiplication
+gives $L(x)u=u$, where
+\[
+ u=\frac{(2x,2x,2x,1,2x)\T}{\sqrt{1+16x^2}}>0.
+\]
+The permutation exchanging $1\leftrightarrow2$ and
+$3\leftrightarrow5$ decomposes the space into antisymmetric and
+symmetric subspaces. In the orthonormal bases
+$(e_1-e_2)/\sqrt2,(e_3-e_5)/\sqrt2$ and
+$(e_1+e_2)/\sqrt2,(e_3+e_5)/\sqrt2,e_4$, the two matrices are
+\[
+ \begin{pmatrix}1/2-4x^2&1/2\\1/2&0\end{pmatrix},
+ \qquad
+ \begin{pmatrix}
+ 1/2&1/2&0\\1/2&0&\sqrt2x\\0&\sqrt2x&1-4x^2
+ \end{pmatrix}.
+\]
+Their characteristic polynomials are $q(z)$ and $(z-1)q(z)$,
+respectively, where
+\[
+ q(z)=z^2-(1/2-4x^2)z-1/4.
+\]
+Since $(a-t)/\rho=1/2-4x^2$ and $-at/\rho^2=-1/4$,
+the roots of $q$ are $a/\rho$ and $-t/\rho$.
+Thus $\rho L(x)$ realizes $(\rho,a,a,-t,-t)$, and
+\[
+ A=\rho L(x)+(1-\rho)uu\T
+\]
+is nonnegative with spectrum $(1,a,a,-t,-t)$.
+At $s=\sqrt{at}$, either construction applies: the circulant has
+$d=0$ and the displayed family has $x=1/2$.
+There is no limiting argument at their common endpoint.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:classification}]
+Combine Theorem~\ref{thm:necessity} with
+Proposition~\ref{prop:sufficiency}.
+\end{proof}
+
+\section{The excluded region and its curved boundary}
+\label{sec:boundary}
+
+\begin{remark}[Shape of the excluded region]\label{rem:region}
+By Corollary~\ref{cor:classification}, a pair with $1\ge a\ge b\ge-1$
+and $S\ge0$ is not realizable exactly when $1+4ab<0$ and $1+a+2b<0$.
+This set is
+\[
+ \mathcal U=\Bigl\{(a,b):\ \tfrac{\sqrt5-1}4<a<1,\
+ \max\bigl\{-1,-\tfrac{1+2a}2\bigr\}\le b
+ <\min\bigl\{-\tfrac1{4a},-\tfrac{1+a}2\bigr\}\Bigr\}.
+\]
+Indeed, $1+4ab<0$ forces $a>0>b$ and then reads $b<-1/(4a)$; the
+other two conditions read $b<-(1+a)/2$ and $b\ge-(1+2a)/2$. For $a>0$
+the resulting interval for $b\in[-1,a]$ is nonempty exactly when
+$a>1/4$, $a<1$ and $-(1+2a)/2<-1/(4a)$, that is $4a^2+2a-1>0$, or
+$a>(\sqrt5-1)/4$; the last condition implies the first. The closure of
+$\mathcal U$ is a curvilinear quadrilateral with vertices
+\[
+ \bigl(\tfrac12,-1\bigr),\quad
+ P_1=\bigl(\tfrac{\sqrt5-1}4,-\tfrac{\sqrt5+1}4\bigr),\quad
+ P_2=\bigl(\tfrac{\sqrt3-1}2,-\tfrac{\sqrt3+1}4\bigr),\quad
+ (1,-1).
+\]
+Its sides lie on $S=0$ (from $(1/2,-1)$ to $P_1$), on the hyperbola
+$4ab=-1$ (from $P_1$ to $P_2$), on the line $1+a+2b=0$ (from $P_2$ to
+$(1,-1)$) and on $b=-1$. The curve and the line cross at $P_2$, where
+$2a^2+2a-1=0$, and for $(\sqrt5-1)/4<a<(\sqrt3-1)/2$ the hyperbola lies
+below the line. The open arc of the hyperbola and the open segment of
+the line are realizable; the points of $\mathcal U$ on $S=0$ and on
+$b=-1$ are not.
+\end{remark}
+
+On the open curved arc we can describe every realization. Throughout
+this section put
+\[
+ \frac{\sqrt5-1}4<a<\frac{\sqrt3-1}2,\qquad b=-t=-\frac1{4a},
+ \qquad s=t-a .
+\]
+Then $1+4ab=0$, $S=1-2s>0$ and $1+a+2b=1+a-2t<0$; also
+$a<1/2<t<1$ and $0<s<1/2$. For $0\le\xi\le S/2$ put
+\[
+ x(\xi)=\bigl(\tfrac12-\xi,\ \tfrac12,\ s+\xi,\ \tfrac12,\ \tfrac12\bigr),
+\]
+with indices in $\mathbb Z/5$, so that $x_i>0$ and $\sum_ix_i=2+s$.
+Let $C_\xi$ be the symmetric matrix with
+\[
+ (C_\xi)_{ii}=1-x_{i+1}-x_{i-2},\qquad
+ (C_\xi)_{i,i+1}=(C_\xi)_{i+1,i}=\sqrt{x_{i-1}x_{i+1}},
+\]
+and all other entries zero. Explicitly,
+\begin{equation}\label{eq:C-xi}
+ C_\xi=\begin{pmatrix}
+ 0&\tfrac12&0&0&\sqrt{\tfrac{1/2-\xi}{2}}\\[2pt]
+ \tfrac12&\tfrac S2-\xi&\sqrt{(\tfrac12-\xi)(s+\xi)}&0&0\\[2pt]
+ 0&\sqrt{(\tfrac12-\xi)(s+\xi)}&\xi&\tfrac12&0\\[2pt]
+ 0&0&\tfrac12&0&\sqrt{\tfrac{s+\xi}{2}}\\[2pt]
+ \sqrt{\tfrac{1/2-\xi}{2}}&0&0&\sqrt{\tfrac{s+\xi}{2}}&\tfrac S2
+ \end{pmatrix}.
+\end{equation}
+
+\begin{theorem}[Realizations on the open curved arc]\label{thm:arc}
+With $a,b,s$ as above, a real symmetric nonnegative $5\times5$ matrix
+has spectrum $(1,a,a,b,b)$ if and only if it is permutation similar to
+$C_\xi$ for some $\xi\in[0,S/4]$. The matrices $C_\xi$,
+$0\le\xi\le S/4$, are pairwise not permutation similar. In particular,
+every such realization is irreducible, its positive off-diagonal
+support is a five-cycle, and at least two of its diagonal entries
+vanish.
+\end{theorem}
+
+\begin{proof}
+\emph{The matrices $C_\xi$ are realizations.} Nonnegativity is clear,
+since $0\le\xi\le S/2$ and $1/2-\xi\ge s>0$. Put $c=3/4+s$ and
+$v_i=(x_{i-1}x_i/c)^{1/2}>0$. A direct expansion gives
+$\sum_ix_{i-1}x_i=3/4+s=c$, so $\lVert v\rVert=1$. For each $i$,
+\[
+ \frac{(C_\xi v)_i}{v_i}
+ =(C_\xi)_{ii}+\sqrt{x_{i-1}x_{i+1}}\sqrt{\frac{x_{i+1}}{x_{i-1}}}
+   +\sqrt{x_{i-2}x_i}\sqrt{\frac{x_{i-2}}{x_i}}
+ =1,
+\]
+so $C_\xi v=v$. We check $C_\xi^2+sC_\xi-\tfrac14I=cvv\T$ entrywise;
+since every pair of distinct vertices of a five-cycle is adjacent or
+at distance two, three kinds of entries occur. At distance two,
+$(C_\xi^2)_{i,i+2}=\sqrt{x_{i-1}x_ix_{i+1}x_{i+2}}=cv_iv_{i+2}$. On an
+edge, the two endpoints have no common neighbor, so the
+$(i,i+1)$ entry of the left side is
+$\sqrt{x_{i-1}x_{i+1}}\,(d_i+d_{i+1}+s)$ with $d_i=(C_\xi)_{ii}$; since
+$d_i+d_{i+1}=2-\sum_kx_k+x_i=x_i-s$, it equals
+$x_i\sqrt{x_{i-1}x_{i+1}}=cv_iv_{i+1}$. On the diagonal the
+required identity is
+\[
+ d_i(d_i+s)+x_{i-1}x_{i+1}+x_{i-2}x_i-x_{i-1}x_i=\tfrac14,
+\]
+and substitution of $x(\xi)$ verifies it for $i=0,\dots,4$; for
+instance at $i=1$ the left side is
+$(\tfrac12-\xi)\bigl[(\tfrac12-s-\xi)+(s+\xi)-\tfrac12\bigr]+\tfrac14$.
+Consequently $C_\xi$ maps $v^\perp$ to itself and satisfies
+$z^2+sz-\tfrac14=(z-a)(z+t)=0$ there. Its eigenvalues on $v^\perp$
+therefore lie in $\{a,-t\}$; their sum is $\tr C_\xi-1=S-1=2a-2t$,
+which forces multiplicities two and two. Thus $C_\xi$ has spectrum
+$(1,a,a,-t,-t)$, and so has every permutation similar matrix.
+
+\emph{Every realization has this form.} Let $A$ be a symmetric
+nonnegative realization of $(1,a,a,-t,-t)$; here $\lambda=1$. The
+irreducibility and peripheral-eigenvalue arguments in the proof of
+Lemma~\ref{lem:boundary} use only $\lambda\le1$, $t>a$ and
+$1+a-2t<0$; hence
+$A$ is irreducible and $1>t$. Its trace is $T=S$, so $0<T<a$. No
+orthogonal conjugate $B$ of $A$ is strictly positive: otherwise, as in
+Lemma~\ref{lem:boundary}, $B-\varepsilon ww\T$ would realize
+$(1-\varepsilon,a,a,-t,-t)$ for small $\varepsilon>0$, and dividing by
+$1-\varepsilon$ would give a realization of
+$(1,a',a',-t',-t')$ with $a'=a/(1-\varepsilon)$ and
+$t'=t/(1-\varepsilon)\le1$, for which
+$1-4a't'=1-(1-\varepsilon)^{-2}<0$ and
+$1+a'-2t'=(1-\varepsilon+a-2t)/(1-\varepsilon)<0$, contrary to
+Theorem~\ref{thm:necessity}. Thus $A$ has every property in
+Lemma~\ref{lem:boundary} except $\lambda^2<4at$, which is replaced by
+$\lambda^2=4at$. The proofs of Lemmas~\ref{lem:pentagon},
+\ref{lem:multiplier}, \ref{lem:connected} and
+Proposition~\ref{prop:support} use only the former properties, so $A$
+is permutation similar to a matrix with weighted five-cycle support or
+of the form~\eqref{eq:H-pattern}.
+
+In the second case apply the proof of Lemma~\ref{lem:H-bound} to $M=A$:
+here $\mu=a$, $p=at=\tfrac14$ and $\tau=S<a$, so
+$\tau(\tau+h)<\mu(\mu+h)=\tfrac14$. If $\theta>0$, the last line
+of~\eqref{eq:H-chain} would be strictly smaller than $\tfrac14=p$.
+Hence $\theta=0$, that is $z=0$, and the positive off-diagonal support
+of~\eqref{eq:H-pattern} is the five-cycle $0,1,2,3,4$.
+
+So in both cases the positive off-diagonal support of $A$ is a
+five-cycle. Label its vertices along the cycle and use the notation of
+the proof of Lemma~\ref{lem:weighted-cycle}, with $\lambda=1$. Then
+$y_j+y_{j+2}\ge0$ for all $j$ and $\sum_iy_iy_{i+1}=\tfrac14-at=0$. By
+the strictness clause of Lemma~\ref{lem:cycle-cone} all $y_i\ge0$, so
+every product $y_iy_{i+1}$ vanishes and at most two $y_i$ are nonzero,
+at nonadjacent indices. After a rotation of the labels,
+$y=(\xi,0,\xi',0,0)$ with $\xi,\xi'\ge0$. The relation
+$d_i=y_{i+1}+y_{i+3}$ gives the diagonal $(0,\xi',\xi,0,\xi+\xi')$,
+and the trace gives $\xi+\xi'=S/2$. Hence $x_i=\tfrac12-y_i$ is the
+vector $x(\xi)$, and $(A)_{ii}=1-x_{i+1}-x_{i-2}$
+by~\eqref{eq:cycle-perron}. By~\eqref{eq:cycle-distance-two},
+$v_i^2=x_{i-1}x_i/c$, and therefore the edge weight is
+$w_i=r_iv_iv_{i+1}=(c/x_i)v_iv_{i+1}=\sqrt{x_{i-1}x_{i+1}}$. Thus
+$A=C_\xi$ in these labels, with $0\le\xi\le S/2$.
+
+\emph{Reduction to $\xi\le S/4$ and distinctness.} The relabeling
+$i\mapsto3-i$ preserves the five-cycle and the defining formulas
+for $C_\xi$ up to the corresponding index change, and
+$x(S/2-\xi)_k=x(\xi)_{2-k}$ for every $k$; a direct check shows that it
+carries $C_\xi$ to $C_{S/2-\xi}$. Finally, permutation similar
+matrices have the same multiset of diagonal entries, and the diagonal
+multiset of $C_\xi$ is $\{0,0,S/2,\xi,S/2-\xi\}$, which determines
+$\min\{\xi,S/2-\xi\}$.
+\end{proof}
+
+\begin{remark}\label{rem:arc-LM}
+On the open arc, $\rho=2\sqrt{at}=1$ in the curved branch of
+Proposition~\ref{prop:sufficiency}, so that construction is
+$L(x)$ itself, with $x^2=\tfrac18+\tfrac s4$. Its positive off-diagonal
+support is the five-cycle $1,3,4,5,2$, and listing its vertices in the
+order $5,2,1,3,4$ gives exactly $C_{S/4}$, since then
+$\tfrac12-\xi=s+\xi=2x^2$. Theorem~\ref{thm:arc} thus shows that the
+Loewy--McDonald matrix is the symmetric member of a one-parameter
+family, and that no other support occurs on the open arc. The theorem
+says nothing about the endpoints $P_1,P_2$ or the linear boundary
+segment: at $P_1$ the trace vanishes and the case $X=I$ of
+Lemma~\ref{lem:connected} is no longer excluded, while on the segment
+reducible realizations such as $B\oplus[a]$ occur.
+\end{remark}
+
+\section{Consequences and scope}\label{sec:scope}
+
+Theorem~\ref{thm:necessity} replaces several partial exclusions on
+the repeated-pair plane by one necessary condition. For example, take
+\[
+ a=\frac25,\qquad b=-\frac{71}{100}.
+\]
+Then $S=19/50$, $1+4ab=-17/125$ and $1+a+2b=-1/50$, so the
+list is not realizable. The scalar tests compared in Loewy's
+Example~3.2~\cite{Loewy2021} do not give this exclusion: with
+\[
+ \begin{aligned}
+ u(a,b)&=1+a^3+2b^3-(1+a+2b)^3,\\
+ v(a,b)&=6(a^3-b^3+2a^2b+a^2-2b^2-b),
+ \end{aligned}
+\]
+one has $u=174093/500000>0$ and $v=169533/500000>0$.
+Also $5+2b-7a=39/50>0$, so the cited residual-region condition
+of Jin--Ke--Sui does not apply; and $S<1/2$ lies outside the
+high-trace classification. These calculations illustrate the
+difference between the stated tests.
+
+The proof does
+not extend automatically to a split pair, or to an arbitrary
+five-dimensional spectrum. The two-dimensional negative projector,
+the five-vertex geometry and the quadratic rank-one identity all
+use the multiplicities in~\eqref{eq:list}.
+
+The reducibility argument identifies the linear branch's role in
+the strict region: when $a>0>b$ and $-b>a$, every reducible realization
+must satisfy $1+a+2b\ge0$. The curved obstruction is obtained after
+minimizing the Perron root, and should not be read as a statement
+that every realization satisfying $1+4ab\ge0$ has cycle support.
+Only on the open curved arc, where $1+4ab=0$, $S>0$ and $1+a+2b<0$,
+does Theorem~\ref{thm:arc} force a five-cycle support; there the
+equality case of Lemma~\ref{lem:cycle-cone} determines the
+realization up to one parameter. Realizations at the endpoints
+$P_1,P_2$ and on the linear boundary segment are not classified here.
+
+All arguments are analytical. Exact polynomial checks can verify
+the identities in Sections~\ref{sec:H} and~\ref{sec:boundary}, but neither grids nor failed
+numerical searches establish the global support reduction. The
+two support inequalities alone are insufficient for an arbitrary
+realization: Perron minimization and the complementary-support
+argument are what make them applicable.
+
+\section*{AI assistance disclosure}
+OpenAI GPT-5.6 Sol, accessed through ChatGPT and Codex, was used to develop and audit the necessity proof, to check its algebraic identities, and for drafting. Anthropic Claude Opus 5.5, used through Claude Code, was used for editing, for an independent line-by-line check of the proof with exact symbolic computation, and to derive the classification of realizations on the open curved boundary arc (Section~\ref{sec:boundary}). The author reviewed and takes responsibility for every statement and proof. AI systems are not authors of this work, and the work has not been peer reviewed.
+
+% --- inlined main.bbl ---
+\begin{thebibliography}{11}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Clark(2026)]{Clark2026}
+Benjamin~James Clark.
+\newblock \emph{The Nonnegative Inverse Eigenvalue Problem: A Theoretical and
+  Computational Investigation}.
+\newblock PhD thesis, Washington State University, 2026.
+\newblock URL
+  \url{https://rex.libraries.wsu.edu/esploro/outputs/doctoral/The-Nonnegative-Inverse-Eigenvalue-Problem-A/99901393504301842}.
+
+\bibitem[Jin et~al.(2026)Jin, Ke, and Sui]{JinKeSui2026}
+Jiashun Jin, Zheng~Tracy Ke, and Bingcheng Sui.
+\newblock A new impossibility region for the {$5\times5$} symmetric nonnegative
+  inverse eigenvalue problem, 2026.
+\newblock URL \url{https://arxiv.org/abs/2608.19435}.
+\newblock Version 1.
+
+\bibitem[Johnson et~al.(2017)Johnson, Mariju{\'a}n, and Pisonero]{JMP2017}
+C.~R. Johnson, C.~Mariju{\'a}n, and M.~Pisonero.
+\newblock Ruling out certain 5-spectra for the symmetric nonnegative inverse
+  eigenvalue problem.
+\newblock \emph{Linear Algebra and its Applications}, 512:\penalty0 129--135,
+  2017.
+\newblock \doi{10.1016/j.laa.2016.09.022}.
+\newblock URL \url{https://www.singacom.uva.es/Uploads/2017/591816d4d29c2.pdf}.
+
+\bibitem[Johnson et~al.(2021)Johnson, Mariju{\'a}n, and Pisonero]{JMP2021}
+C.~R. Johnson, C.~Mariju{\'a}n, and M.~Pisonero.
+\newblock Ruling out certain 5-spectra with one repeated eigenvalue for the
+  symmetric {NIEP}.
+\newblock \emph{Linear Algebra and its Applications}, 612:\penalty0 75--98,
+  2021.
+\newblock \doi{10.1016/j.laa.2020.12.004}.
+\newblock URL \url{https://www.singacom.uva.es/Uploads/2021/603c7b1e52a53.pdf}.
+
+\bibitem[Laffey(1998)]{Laffey1998}
+Thomas~J. Laffey.
+\newblock Extreme nonnegative matrices.
+\newblock \emph{Linear Algebra and its Applications}, 275--276:\penalty0
+  349--357, 1998.
+\newblock \doi{10.1016/S0024-3795(97)10059-3}.
+
+\bibitem[Loewy and McDonald(2004)]{LoewyMcDonald2004}
+R.~Loewy and J.~J. McDonald.
+\newblock The symmetric nonnegative inverse eigenvalue problem for {$5\times5$}
+  matrices.
+\newblock \emph{Linear Algebra and its Applications}, 393:\penalty0 275--298,
+  2004.
+\newblock \doi{10.1016/j.laa.2003.10.018}.
+
+\bibitem[Loewy(2021)]{Loewy2021}
+Raphael Loewy.
+\newblock Some additional notes on the spectra of non-negative symmetric
+  {$5\times5$} matrices.
+\newblock \emph{Electronic Journal of Linear Algebra}, 37:\penalty0 1--13,
+  2021.
+\newblock \doi{10.13001/ela.2021.5333}.
+\newblock URL \url{https://journals.uwyo.edu/index.php/ela/article/view/5333}.
+
+\bibitem[Loewy and Spector(2017)]{LS2017}
+Raphael Loewy and Oren Spector.
+\newblock A necessary condition for the spectrum of nonnegative symmetric
+  {$5\times5$} matrices.
+\newblock \emph{Linear Algebra and its Applications}, 528:\penalty0 206--272,
+  2017.
+\newblock \doi{10.1016/j.laa.2016.08.006}.
+
+\bibitem[Loewy and Spector(2021)]{LSNotes2021}
+Raphael Loewy and Oren Spector.
+\newblock Some notes on the spectra of nonnegative symmetric {$5\times5$}
+  matrices.
+\newblock \emph{Linear and Multilinear Algebra}, 69\penalty0 (7):\penalty0
+  1363--1382, 2021.
+\newblock \doi{10.1080/03081087.2019.1646205}.
+
+\bibitem[Mariju{\'a}n and Pisonero(2023)]{MarijuanPisonero2023}
+C.~Mariju{\'a}n and M.~Pisonero.
+\newblock A note for the {SNIEP} in size 5.
+\newblock \emph{Linear Algebra and its Applications}, 675:\penalty0 338--343,
+  2023.
+\newblock \doi{10.1016/j.laa.2023.07.001}.
+\newblock URL \url{https://uvadoc.uva.es/handle/10324/63643}.
+
+\bibitem[Spector(2011)]{Spector2011}
+Oren Spector.
+\newblock A characterization of trace zero symmetric nonnegative {$5\times5$}
+  matrices.
+\newblock \emph{Linear Algebra and its Applications}, 434\penalty0
+  (4):\penalty0 1000--1017, 2011.
+\newblock \doi{10.1016/j.laa.2010.10.006}.
+
+\end{thebibliography}
+
+% --- end inlined bibliography ---
+
+\appendix
+\section{Entry map for the \texorpdfstring{$H$}{H} certificate}
+\label{app:entry-map}
+
+This appendix records the coordinates behind the main-text
+identities. Indices in~\eqref{eq:H-pattern} are $0,1,2,3,4$.
+The independent scalar symbols $d,e,f$ denote the diagonal entries
+at $0,4,2$, respectively. The cycle edges in their order are
+$x_0,x_1,x_2,x_3,x_4$, and $z$ is the chord $13$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Position & Entry of $M^2+hM$ & Use in the proof\\
+\midrule
+$(0,1)$ & $(d+h)x_0$ & $x_0\alpha=\kappa u_0u_1$\\
+$(3,4)$ & $(e+h)x_3$ & $x_3\beta=\kappa u_3u_4$\\
+$(0,4)$ & $(d+e+h)x_4$ & $x_4\delta=\kappa u_0u_4$\\
+$(0,2)$ & $x_0x_1$ & first identity in~\eqref{eq:H-two-step}\\
+$(2,4)$ & $x_2x_3$ & second identity in~\eqref{eq:H-two-step}\\
+$(1,2)$ & $(f+h)x_1+zx_2$ & formula for $R_1$\\
+$(2,3)$ & $(f+h)x_2+zx_1$ & formula for $R_3$\\
+$(1,4)$ & $x_0x_4+zx_3$ & formula for $R_0$\\
+$(0,3)$ & $x_4x_3+zx_0$ & formula for $R_4$\\
+$(1,3)$ & $hz+x_1x_2$ & $R_2$ factorization\\
+$(2,2)$ & $x_1^2+x_2^2+f^2+hf$ & scalar certificate for $p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, dividing the $(1,2)$ equation by $x_1$ and substituting
+\eqref{eq:H-inner-edges} gives
+$R_1=\alpha(\gamma+\beta\eta)$. To obtain $R_0$, substitute
+\eqref{eq:H-edge-entries} in the $(1,4)$ equation and divide by
+$\kappa u_1u_4$:
+\[
+ \frac{R_0}{\alpha\delta}+\theta=1.
+\]
+The $(0,3)$ equation gives the analogous relation for $R_4$.
+The chord equation gives
+\[
+ R_2=(\gamma+\alpha\theta)(\gamma+e\eta)
+    =(\gamma+\beta\eta)(\gamma+d\theta).
+\]
+The two forms are consistent because
+$\gamma(\theta-\eta)=(d-e)\theta\eta$.
+
+Substitution in the diagonal equation gives
+\[
+ p=\gamma\delta+\alpha(d-\gamma)\theta
+       +e(e-f)\eta-\alpha e\theta\eta.
+\]
+Subtracting the final expression in~\eqref{eq:H-convex-pre}
+leaves a scalar multiple of
+$\gamma(\theta-\eta)-(d-e)\theta\eta$. Thus the passage to
+\eqref{eq:H-convex-identity} uses an established relation, not an
+independent positivity assumption. The algebraic identity and the
+subsequent inequality have different roles: the former follows from
+the repeated spectrum and support; the latter additionally uses
+$d\ge e$, nonnegative diagonals and the positive denominators.
+
+\section{Endpoint and quantifier checklist}\label{app:endpoints}
+
+The theorem includes all real ordered pairs in~\eqref{eq:list}.
+If $ab\ge0$, or if $a=0$ or $b=0$, the curved alternative cannot
+fail. If $a=1$, the linear alternative holds because $b\ge-1$.
+If $b=-1$ and $a<1$, the hypothetical minimization interval is the
+singleton $[t,1]=\{1\}$; the negative peripheral eigenvalue argument
+in Lemma~\ref{lem:boundary} excludes it whenever the strict failures
+apply. Trace zero is treated before the support reduction, by
+$\tr(A^3)\ge0$. No division by the trace is made.
+
+All Perron coordinates used as denominators are strictly positive
+after irreducibility has been established. The $H$ chord may vanish,
+and its absence gives $\theta=\eta=0$ without a limiting argument.
+The diagonal entries may vanish independently. The separated
+multiplier may have diagonal loops and may initially be disconnected;
+each disconnected partition is excluded in Lemma~\ref{lem:connected}.
+No common eigenspace basis or uniform vector is prescribed.
+Finally, equality in either alternative of~\eqref{eq:criterion}
+is retained because the necessity proof assumes their simultaneous
+strict failure.
+
+\end{document}

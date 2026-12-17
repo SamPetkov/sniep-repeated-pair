@@ -1,0 +1,42 @@
+/-
+Copyright (c) 2026 Samuil Petkov. All rights reserved.
+Released under CC BY 4.0 / repository terms.
+Authors: Samuil Petkov
+-/
+import SniepRepeatedPair
+
+#print axioms SniepRepeatedPair.strict_domain_of_criterion_failure
+#print axioms SniepRepeatedPair.trace_pow_eq_of_repeated_pair
+#print axioms SniepRepeatedPair.trace_nonneg_of_isRealizable
+#print axioms SniepRepeatedPair.trace_zero_impossible_in_strict_domain
+#print axioms SniepRepeatedPair.quadratic_spectral_identity
+#print axioms SniepRepeatedPair.convex_comb_exclusion
+#print axioms SniepRepeatedPair.commute_of_trace_skew_eq_zero
+#print axioms SniepRepeatedPair.prop_support_cycle_case
+#print axioms SniepRepeatedPair.prop_support_path_case
+#print axioms SniepRepeatedPair.cycle_cone_nonneg
+#print axioms SniepRepeatedPair.cycle_cone_pos_of_exists_neg
+#print axioms SniepRepeatedPair.cycle_cone_eq_zero_classification
+#print axioms SniepRepeatedPair.weighted_cycle_bound
+#print axioms SniepRepeatedPair.h_support_core_of_ge
+#print axioms SniepRepeatedPair.h_support_bound
+#print axioms SniepRepeatedPair.h_support_chord_zero_on_arc
+#print axioms SniepRepeatedPair.no_cycle_or_h_support_in_excluded_region
+#print axioms SniepRepeatedPair.sufficiency
+#print axioms SniepRepeatedPair.loewy_mcdonald_join_endpoint
+#print axioms SniepRepeatedPair.excluded_region_iff
+#print axioms SniepRepeatedPair.excluded_region_vertices
+#print axioms SniepRepeatedPair.arcRationalMatrix_charpoly
+#print axioms SniepRepeatedPair.arcCycleMatrix_realizes
+#print axioms SniepRepeatedPair.arcCycleMatrix_involution
+#print axioms SniepRepeatedPair.arcCycleMatrix_not_perm_similar
+#print axioms SniepRepeatedPair.arc_classification_of_cycle_support
+#print axioms SniepRepeatedPair.arc_classification_of_h_support
+#print axioms SniepRepeatedPair.loewy_mcdonald_perm_eq_arc_midpoint
+#print axioms SniepRepeatedPair.arcRationalMatrix_detailed_balance
+#print axioms SniepRepeatedPair.example_three_rational_charpolys
+#print axioms SniepRepeatedPair.example_three_cycles_realize
+#print axioms SniepRepeatedPair.example_three_cycles_power_traces
+#print axioms SniepRepeatedPair.example_three_cycles_pairwise_distinct
+#print axioms SniepRepeatedPair.exampleC2_eq_loewyMcDonald_perm
+#print axioms SniepRepeatedPair.section8_contrasting_example

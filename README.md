@@ -1,5 +1,7 @@
 # Three weighted cycles with the same spectrum
 
+[Lean proofs](lean/) · [Scope and assumptions](lean/SCOPE.md) · [Axiom checks for 35 declarations](lean/VERIFICATION.md) · [Replay instructions](lean/REPLAY.md)
+
 An exact example for Samuil Petkov's [*The repeated-pair symmetric nonnegative inverse eigenvalue problem in dimension five*](https://hexagonmath.org/2611.00565v1). The [paper source](paper/main.tex) gives the general statement and proof.
 
 How different can two symmetric, entrywise nonnegative matrices be if their eigenvalues agree? At the point $a=1/3$, $b=-3/4$ of the curved boundary, Section 7 gives a family of five-cycles with spectrum
@@ -48,7 +50,7 @@ python -B check_exact_algebra.py
 python -B check_curved_algebra.py
 ```
 
-Both scripts use exact polynomial identities. Section 6 gives the sign conditions and the argument that the constructions cover the stated domain. The three scripts are supplementary to the published source. No Lean formalization is included.
+Both scripts use exact polynomial identities. Section 6 gives the sign conditions and the argument that the constructions cover the stated domain. The three scripts are supplementary to the published source.
 
 ## Source and attribution
 

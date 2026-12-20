@@ -1,5 +1,7 @@
 # Three weighted cycles with the same spectrum
 
+[Single-column PDF](reading-edition/main.pdf) · [LaTeX source](reading-edition/main.tex)
+
 [Lean proofs](lean/) · [Scope and assumptions](lean/SCOPE.md) · [Axiom checks for 35 declarations](lean/VERIFICATION.md) · [Replay instructions](lean/REPLAY.md)
 
 An exact example for Samuil Petkov's [*The repeated-pair symmetric nonnegative inverse eigenvalue problem in dimension five*](https://hexagonmath.org/2611.00565v1). The [paper source](paper/main.tex) gives the general statement and proof.
@@ -54,6 +56,6 @@ Both scripts use exact polynomial identities. Section 6 gives the sign condition
 
 ## Source and attribution
 
-Samuil Petkov, Department of Physics, École normale supérieure, Université PSL. [*The repeated-pair symmetric nonnegative inverse eigenvalue problem in dimension five*](https://hexagonmath.org/abs/2611.00565v1), Hexagon 2611.00565v1, November 2026. [PDF](https://hexagonmath.org/pdf/2611.00565v1) · [Deposited source](https://hexagonmath.org/src/2611.00565v1) · [ORCID](https://orcid.org/0009-0009-9889-253X)
+Samuil Petkov, Department of Physics, École normale supérieure, Université PSL. [*The repeated-pair symmetric nonnegative inverse eigenvalue problem in dimension five*](https://hexagonmath.org/2611.00565v1), Hexagon 2611.00565v1, November 2026. [PDF](https://hexagonmath.org/pdf/2611.00565v1) · [Deposited source](https://hexagonmath.org/src/2611.00565v1) · [ORCID](https://orcid.org/0009-0009-9889-253X)
 
 The files under [paper/](paper/) reproduce the published source without changes under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Verify these files against [SHA256SUMS](SHA256SUMS) with `sha256sum -c SHA256SUMS` from the repository root. The hashes match the [Hexagon file record](https://hexagonmath.org/api/v1/works/2611.00565v1/source).
